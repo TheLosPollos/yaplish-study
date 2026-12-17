@@ -277,23 +277,23 @@
 // CONFIG: Connect Google Form action URL + entry IDs & Prolific Completion URL
 // ============================================================================
 const FORM_CONFIG = {
-  // Set formActionUrl + entries when connected to live Google Form; when empty, shows local QA payload summary.
-  formActionUrl: "",
-  prolificCompletionUrl: "",
+  formActionUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfqT-8uicu6LQSUruI5JDiw18Ho5TAjYIz0H91qRHHqC8FBmA/formResponse",
+  prolificCompletionUrl: "https://app.prolific.com/submissions/complete?cc=C1BUSKXA",
+  prolificCompletionCode: "C1BUSKXA",
   entries: {
-    prolificPid: "",
-    telemetryJson: "",
-    q1_explain: "",
-    q2_appeal: "",
-    q3_bakery: "",
-    q4_switch: "",
-    q5_featuresRecall: "",
-    q6_firstClick: "",
-    q7_vocabRecog: "",
-    q8_startModeRecog: "",
-    q9_libraryRecog: "",
-    q10_pace: "",
-    q11_unclear: ""
+    prolificPid: "entry.786950475",
+    telemetryJson: "entry.155713329",
+    q1_explain: "entry.2096298688",
+    q2_appeal: "entry.340646687",
+    q3_bakery: "entry.1675054207",
+    q4_switch: "entry.1595965784",
+    q5_featuresRecall: "entry.2109590964",
+    q6_firstClick: "entry.1229983402",
+    q7_vocabRecog: "entry.1983143688",
+    q8_startModeRecog: "entry.67703384",
+    q9_libraryRecog: "entry.679799773",
+    q10_pace: "entry.1809104254",
+    q11_unclear: "entry.1805104831"
   }
 };
 
@@ -1255,7 +1255,7 @@ function renderStage3(root) {
     const q6Summary = `${state.answers.q6Zone} (x=${state.answers.q6X}%, y=${state.answers.q6Y}%, ${state.answers.q6Ms}ms)`;
 
     if (FORM_CONFIG.formActionUrl) {
-      const fd = new FormData();
+      const fd = new URLSearchParams();
       const e = FORM_CONFIG.entries;
       fd.append(e.prolificPid, state.prolificPid.trim());
       fd.append(e.telemetryJson, JSON.stringify(telemetry));
@@ -1271,47 +1271,34 @@ function renderStage3(root) {
       fd.append(e.q10_pace, state.answers.q10);
       fd.append(e.q11_unclear, state.answers.q11.trim());
       try {
-        await fetch(FORM_CONFIG.formActionUrl, { method: "POST", mode: "no-cors", body: fd });
+        await fetch(FORM_CONFIG.formActionUrl, {
+          method: "POST",
+          mode: "no-cors",
+          body: fd
+        });
       } catch {}
     }
 
     state.phase = "done";
     persist();
-    if (FORM_CONFIG.prolificCompletionUrl) {
-      window.location.href = FORM_CONFIG.prolificCompletionUrl;
-      return;
-    }
     window.scrollTo(0, 0);
     render();
+    if (FORM_CONFIG.prolificCompletionUrl && params.get("noredirect") !== "1") {
+      setTimeout(() => {
+        window.location.href = FORM_CONFIG.prolificCompletionUrl;
+      }, 450);
+    }
   };
 }
 
 function renderDone(root) {
-  const payloadPreview = {
-    prolificPid: state.prolificPid,
-    telemetry: {
-      place: state.place,
-      startMode: state.startMode,
-      level: state.level,
-      scene1Sec: Number((state.scene1Ms / 1000).toFixed(1)),
-      scene2Sec: Number((state.scene2Ms / 1000).toFixed(1)),
-      tappedLibrary: state.tappedLibrary,
-      tappedExam: state.tappedExam,
-      usedSkip: state.usedSkip,
-      authChoice: state.authChoice
-    },
-    answers: state.answers
-  };
   root.innerHTML = `
     <div class="survey-shell" style="text-align:center;">
       <span class="step-badge">Completed ✓</span>
       <h1 class="title" style="font-size:24px; margin-bottom:10px;">Thank you for completing the study!</h1>
-      ${FORM_CONFIG.prolificCompletionUrl
-        ? `<a href="${FORM_CONFIG.prolificCompletionUrl}" class="primary-btn" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin-top:12px;">Return to Prolific →</a>`
-        : `<p class="sub" style="margin-bottom:14px;">Local preview mode (Google Form & Prolific completion URL ready to wire). Captured data:</p>
-           <pre style="text-align:left; background:#F5F4FC; padding:12px; border-radius:12px; font-size:12px; overflow-x:auto;">${JSON.stringify(payloadPreview, null, 2)}</pre>
-           <a href="?reset=1" class="text-btn" style="display:inline-block;margin-top:10px;">↻ Reset local preview</a>`
-      }
+      <p class="sub" style="margin-bottom:16px;">Your responses have been saved. Redirecting you back to Prolific...</p>
+      <a href="${FORM_CONFIG.prolificCompletionUrl}" class="primary-btn" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin-bottom:12px;">Return to Prolific →</a>
+      <p class="sub" style="font-size:13px;">Completion code if needed: <strong>${FORM_CONFIG.prolificCompletionCode || "C1BUSKXA"}</strong></p>
     </div>
   `;
 }
