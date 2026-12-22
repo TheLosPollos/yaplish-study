@@ -194,6 +194,11 @@
     -webkit-overflow-scrolling: touch;
     background: #F5F4FC;
   }
+  .app-scroll img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
   .screen-layer {
     position: relative;
     width: 100%;
@@ -336,7 +341,7 @@
     padding: 2px 3px;
   }
   .compare-scroll {
-    height: 330px;
+    height: 270px;
     overflow-y: auto;
     border-radius: 10px;
     border: 1px solid var(--line);
@@ -558,7 +563,7 @@ PRELOAD_LIST.forEach(src => { const i = new Image(); i.src = src; });
 // Calibrated Hitboxes (visually verified against @2x WebP pixel overlays)
 // ============================================================================
 const FREE_ACTIVITIES = new Set([
-  "door_words", "door_my_words", "door_read", "door_podcasts", "door_speak",
+  "door_words", "door_my_words", "door_add_words", "door_read", "door_podcasts", "door_speak",
   "door_grammar", "door_writing", "game_quiz", "game_spell", "game_gapfill",
   "game_verbs", "game_crossword"
 ]);
@@ -567,22 +572,26 @@ const CONCRETE_SCREENS = new Set([
   "dest_words", "dest_my_words", "dest_read", "dest_podcasts", "dest_speak",
   "dest_grammar", "dest_writing", "dest_quiz", "dest_spell", "dest_gapfill",
   "dest_verbs", "dest_crossword", "dest_next_topic", "dest_topic_selected",
-  "dest_exam", "dest_replay_selected"
+  "dest_exam_started", "dest_replay_selected"
 ]);
 
 const HITBOXES = {
   control_collapsed: [
+    { id: "pill_6of6", label: "6 / 6 steps", l: 3, t: 1.4, w: 24, h: 5.8, action: "toggle_control_steps" },
     { id: "change_topic_top", label: "Change topic", l: 33, t: 1.4, w: 34, h: 5.8, to: "dest_topic_picker" },
-    { id: "choose_next_topic", label: "Choose next topic", l: 9, t: 41.5, w: 82, h: 7.8, to: "dest_topic_picker" },
-    { id: "or_practice_freely", label: "Or practice freely", l: 9, t: 50.8, w: 82, h: 11.4, to: "dest_library" },
-    { id: "expand_steps", label: "All 6 steps done · Show", l: 4, t: 66.8, w: 92, h: 7.8, action: "toggle_control_steps" },
+    { id: "choose_next_topic", label: "Choose next topic", l: 9, t: 43.0, w: 82, h: 8.2, to: "dest_topic_picker" },
+    { id: "or_practice_freely", label: "Or practice freely", l: 9, t: 52.8, w: 82, h: 11.8, to: "dest_library" },
+    { id: "expand_steps", label: "All 6 steps done · Show", l: 4, t: 69.2, w: 92, h: 8.0, action: "toggle_control_steps" },
   ],
   control_expanded: [
+    { id: "pill_6of6", label: "6 / 6 steps", l: 3, t: 1.4, w: 24, h: 5.8, action: "toggle_control_steps" },
     { id: "change_topic_top", label: "Change topic", l: 33, t: 1.4, w: 34, h: 5.8, to: "dest_topic_picker" },
-    { id: "choose_next_topic", label: "Choose next topic", l: 9, t: 41.5, w: 82, h: 7.8, to: "dest_topic_picker" },
-    { id: "or_practice_freely", label: "Or practice freely", l: 9, t: 50.8, w: 82, h: 11.4, to: "dest_library" },
-    { id: "collapse_steps", label: "All 6 steps done · Hide", l: 4, t: 66.8, w: 92, h: 7.2, action: "toggle_control_steps" },
-    { id: "replay_step_words", label: "Learn 15 words", l: 4, t: 75.5, w: 92, h: 10.5, to: "dest_steps_sheet" },
+    { id: "choose_next_topic", label: "Choose next topic", l: 9, t: 43.0, w: 82, h: 8.2, to: "dest_topic_picker" },
+    { id: "or_practice_freely", label: "Or practice freely", l: 9, t: 52.8, w: 82, h: 11.8, to: "dest_library" },
+    { id: "collapse_steps", label: "All 6 steps done · Hide", l: 4, t: 69.2, w: 92, h: 7.4, action: "toggle_control_steps" },
+    { id: "replay_step_1", label: "Learn 15 words", l: 4, t: 78.2, w: 92, h: 7.4, to: "dest_replay_selected", outcome: "replay", topicName: "Learn 15 words" },
+    { id: "replay_step_2", label: "Read the story", l: 4, t: 86.2, w: 92, h: 7.4, to: "dest_replay_selected", outcome: "replay", topicName: "Read the story" },
+    { id: "replay_step_3", label: "Listen to the podcast", l: 4, t: 93.8, w: 92, h: 6.0, to: "dest_replay_selected", outcome: "replay", topicName: "Listen to the podcast" },
   ],
   t3_full: [
     { id: "pill_6of6", label: "6 / 6 steps", l: 3, t: 0.7, w: 24, h: 3.5, to: "dest_steps_sheet" },
@@ -604,6 +613,7 @@ const HITBOXES = {
     { id: "game_crossword", label: "Crossword", l: 4, t: 77.6, w: 45, h: 13.8, to: "dest_crossword" },
   ],
   dest_library: [
+    { id: "door_add_words", label: "+ Add", l: 65, t: 1.0, w: 19, h: 4.4, to: "dest_my_words" },
     { id: "door_words", label: "Words", l: 4, t: 6.4, w: 45, h: 6.6, to: "dest_words" },
     { id: "door_read", label: "Read", l: 51, t: 6.4, w: 45, h: 6.6, to: "dest_read" },
     { id: "door_podcasts", label: "Podcasts", l: 4, t: 14.0, w: 45, h: 7.0, to: "dest_podcasts" },
@@ -617,30 +627,36 @@ const HITBOXES = {
     { id: "game_crossword", label: "Crossword", l: 4, t: 69.2, w: 45, h: 16.5, to: "dest_crossword" },
   ],
   dest_topic_picker: [
-    { id: "dismiss_topic_picker", label: "Close", l: 0, t: 0, w: 100, h: 7, action: "back" },
-    { id: "pick_topic_cafe", label: "Corner Café", l: 5, t: 31.5, w: 90, h: 8.8, to: "dest_next_topic", outcome: "next_topic", topicName: "Corner Café" },
-    { id: "pick_topic_bakery", label: "Morning at the Bakery", l: 5, t: 41.2, w: 90, h: 8.8, to: "dest_topic_selected", outcome: "next_topic", topicName: "Morning at the Bakery" },
-    { id: "pick_topic_neighbours", label: "Meeting the Neighbours", l: 5, t: 51.0, w: 90, h: 8.8, to: "dest_topic_selected", outcome: "next_topic", topicName: "Meeting the Neighbours" },
-    { id: "pick_topic_market", label: "Weekly Market", l: 5, t: 60.8, w: 90, h: 8.8, to: "dest_topic_selected", outcome: "next_topic", topicName: "Weekly Market" },
-    { id: "pick_topic_breakfast", label: "Breakfast at Home", l: 5, t: 70.6, w: 90, h: 8.8, to: "dest_topic_selected", outcome: "next_topic", topicName: "Breakfast at Home" },
-    { id: "pick_topic_rooms", label: "Rooms & Furniture", l: 5, t: 80.2, w: 90, h: 8.8, to: "dest_topic_selected", outcome: "next_topic", topicName: "Rooms & Furniture" },
+    { id: "dismiss_topic_picker", label: "Close", l: 0, t: 0, w: 100, h: 8.8, action: "back" },
+    { id: "pick_topic_random", label: "Random topic", l: 68, t: 9.5, w: 28, h: 5.5, to: "dest_next_topic", outcome: "next_topic", topicName: "Weekly Market" },
+    { id: "pick_topic_cafe", label: "Corner Café", l: 5, t: 32.0, w: 90, h: 9.0, to: "dest_topic_selected", outcome: "next_topic", topicName: "Corner Café" },
+    { id: "pick_topic_bakery", label: "Morning at the Bakery", l: 5, t: 41.8, w: 90, h: 9.0, to: "dest_topic_selected", outcome: "next_topic", topicName: "Morning at the Bakery" },
+    { id: "pick_topic_neighbours", label: "Meeting the Neighbours", l: 5, t: 51.8, w: 90, h: 9.0, to: "dest_topic_selected", outcome: "next_topic", topicName: "Meeting the Neighbours" },
+    { id: "pick_topic_market", label: "Weekly Market", l: 5, t: 61.8, w: 90, h: 9.0, to: "dest_next_topic", outcome: "next_topic", topicName: "Weekly Market" },
+    { id: "pick_topic_breakfast", label: "Breakfast at Home", l: 5, t: 71.8, w: 90, h: 9.0, to: "dest_topic_selected", outcome: "next_topic", topicName: "Breakfast at Home" },
+    { id: "pick_topic_rooms", label: "Rooms & Furniture", l: 5, t: 81.5, w: 90, h: 9.0, to: "dest_topic_selected", outcome: "next_topic", topicName: "Rooms & Furniture" },
+    { id: "pick_topic_current", label: "Weather & Umbrella (Current)", l: 5, t: 91.2, w: 90, h: 8.0, action: "back" },
+  ],
+  dest_next_topic: [
+    { id: "change_topic_next", label: "Change topic", l: 33, t: 1.4, w: 34, h: 5.8, to: "dest_topic_picker" },
   ],
   dest_steps_sheet: [
-    { id: "dismiss_steps_sheet", label: "Close", l: 0, t: 0, w: 100, h: 41, action: "back" },
-    { id: "replay_step_1", label: "Learn 15 words", l: 5, t: 49.5, w: 90, h: 6.4, to: "dest_replay_selected", outcome: "replay", topicName: "Learn 15 words" },
-    { id: "replay_step_2", label: "Read the story", l: 5, t: 57.0, w: 90, h: 6.4, to: "dest_replay_selected", outcome: "replay", topicName: "Read the story" },
-    { id: "replay_step_3", label: "Listen to the podcast", l: 5, t: 64.5, w: 90, h: 6.4, to: "dest_replay_selected", outcome: "replay", topicName: "Listen to the podcast" },
-    { id: "replay_step_4", label: "Speak in a scene", l: 5, t: 72.0, w: 90, h: 6.4, to: "dest_replay_selected", outcome: "replay", topicName: "Speak in a scene" },
-    { id: "replay_step_5", label: "Practice a rule", l: 5, t: 79.5, w: 90, h: 6.4, to: "dest_replay_selected", outcome: "replay", topicName: "Practice a rule" },
-    { id: "replay_step_6", label: "Write a note", l: 5, t: 87.0, w: 90, h: 6.4, to: "dest_replay_selected", outcome: "replay", topicName: "Write a note" },
+    { id: "dismiss_steps_sheet", label: "Close", l: 0, t: 0, w: 100, h: 42, action: "back" },
+    { id: "replay_step_1", label: "Learn 15 words", l: 5, t: 50.2, w: 90, h: 6.6, to: "dest_replay_selected", outcome: "replay", topicName: "Learn 15 words" },
+    { id: "replay_step_2", label: "Read the story", l: 5, t: 57.8, w: 90, h: 6.6, to: "dest_replay_selected", outcome: "replay", topicName: "Read the story" },
+    { id: "replay_step_3", label: "Listen to the podcast", l: 5, t: 65.4, w: 90, h: 6.6, to: "dest_replay_selected", outcome: "replay", topicName: "Listen to the podcast" },
+    { id: "replay_step_4", label: "Speak in a scene", l: 5, t: 73.0, w: 90, h: 6.6, to: "dest_replay_selected", outcome: "replay", topicName: "Speak in a scene" },
+    { id: "replay_step_5", label: "Practice a rule", l: 5, t: 80.6, w: 90, h: 6.6, to: "dest_replay_selected", outcome: "replay", topicName: "Practice a rule" },
+    { id: "replay_step_6", label: "Write a note", l: 5, t: 88.2, w: 90, h: 6.6, to: "dest_replay_selected", outcome: "replay", topicName: "Write a note" },
   ],
   dest_words: [
     { id: "back_btn", label: "Back", l: 2, t: 0.8, w: 16, h: 6.8, action: "back" },
     { id: "door_my_words", label: "My words", l: 6, t: 9.5, w: 48, h: 9.2, to: "dest_my_words" },
   ],
   dest_exam: [
-    { id: "exam_not_now", label: "Not now", l: 20, t: 88, w: 60, h: 10, action: "back" },
-    { id: "exam_backdrop", label: "Close", l: 0, t: 0, w: 100, h: 18, action: "back" },
+    { id: "exam_backdrop", label: "Close", l: 0, t: 0, w: 100, h: 17, action: "back" },
+    { id: "exam_continue", label: "Continue to Exam mode", l: 5, t: 81.5, w: 90, h: 7.5, to: "dest_exam_started", outcome: "exam" },
+    { id: "exam_not_now", label: "Not now", l: 20, t: 90.0, w: 60, h: 8.5, action: "back" },
   ],
   generic_back: [
     { id: "back_btn", label: "Back", l: 2, t: 0.8, w: 22, h: 7.5, action: "back" },
@@ -822,6 +838,18 @@ function renderTask() {
     imgSrc = "assets/dest_library_full.webp";
     boxes = HITBOXES.dest_library;
     tabbarSrc = "assets/tabbar_library.webp";
+  } else if (state.screen === "dest_next_topic") {
+    imgSrc = "assets/dest_next_topic.webp";
+    boxes = HITBOXES.dest_next_topic;
+    tabbarSrc = "assets/tabbar_today.webp";
+  } else if (state.screen === "dest_exam_started") {
+    customBodyHtml = `
+      <div class="topic-card-screen">
+        <span class="topic-badge" style="background:var(--green-soft);color:var(--green);">EXAM MODE</span>
+        <h2 style="margin:6px 0 4px;">Exam practice ready</h2>
+        <p class="muted" style="max-width:260px;">Reading, Listening, Speaking, and Writing practice for Germany's tests.</p>
+      </div>
+    `;
   } else if (state.screen === "dest_topic_selected") {
     customBodyHtml = `
       <div class="topic-card-screen">
@@ -959,6 +987,10 @@ function renderTask() {
         if (!state.firstConcreteActivity) state.firstConcreteActivity = b.id;
         if (!state.primaryOutcome) state.primaryOutcome = "replayed_step";
         persist();
+      } else if (b.outcome === "exam") {
+        if (!state.firstConcreteActivity) state.firstConcreteActivity = "exam_continue";
+        if (!state.primaryOutcome) state.primaryOutcome = "opened_exam";
+        persist();
       }
       if (b.action === "toggle_control_steps") {
         saveCurrentScroll();
@@ -984,11 +1016,6 @@ function renderTask() {
         persist();
         render();
       } else {
-        if (dest === "dest_exam") {
-          if (!state.firstConcreteActivity) state.firstConcreteActivity = "tab_dest_exam";
-          if (!state.primaryOutcome) state.primaryOutcome = "opened_exam";
-          persist();
-        }
         goScreen(dest);
       }
     };
@@ -1277,6 +1304,7 @@ function renderQ5And6() {
         await fetch(FORM_CONFIG.formActionUrl, {
           method: "POST",
           mode: "no-cors",
+          keepalive: true,
           headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
           body: fd.toString(),
         });
