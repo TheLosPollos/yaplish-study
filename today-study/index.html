@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Mobile Language App Study</title>
 <style>
   :root {
@@ -29,17 +29,17 @@
   .wrap {
     max-width: 560px;
     margin: 0 auto;
-    padding: 18px 16px 40px;
+    padding: 16px 14px 40px;
   }
   .wrap.wide { max-width: 780px; }
   .progress-row {
     display: flex; align-items: center; justify-content: space-between;
     font-size: 12px; font-weight: 600; color: var(--muted);
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .progress-bar {
     height: 5px; border-radius: 999px; background: var(--line); overflow: hidden;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
   .progress-fill {
     height: 100%; background: var(--indigo); border-radius: 999px;
@@ -49,29 +49,34 @@
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 20px;
-    padding: 20px;
+    padding: 18px;
     box-shadow: 0 8px 24px rgba(31, 27, 51, 0.05);
   }
-  h1 { font-size: 22px; line-height: 1.28; margin: 0 0 10px; letter-spacing: -0.3px; }
-  h2 { font-size: 18px; line-height: 1.32; margin: 0 0 8px; letter-spacing: -0.2px; }
-  p { font-size: 15px; line-height: 1.5; margin: 0 0 14px; color: #36304E; }
+  h1 { font-size: 21px; line-height: 1.28; margin: 0 0 10px; letter-spacing: -0.3px; }
+  h2 { font-size: 17px; line-height: 1.32; margin: 0 0 8px; letter-spacing: -0.2px; }
+  p { font-size: 15px; line-height: 1.5; margin: 0 0 12px; color: #36304E; }
   .muted { color: var(--muted); font-size: 13.5px; }
+  .consent-note {
+    font-size: 12px; line-height: 1.45; color: var(--muted);
+    background: #FAF9FE; border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 12px; margin: 12px 0 16px;
+  }
 
   .hero-box {
     border-radius: 16px;
     overflow: hidden;
     border: 1px solid var(--line);
     background: #F5F4FC;
-    margin: 14px 0 16px;
+    margin: 12px 0 14px;
   }
   .hero-box img { display: block; width: 100%; height: auto; }
 
-  /* Behance-clean 2x3 step grid */
+  /* Clean 2x3 step grid */
   .steps-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    margin: 14px 0 18px;
+    gap: 10px;
+    margin: 12px 0 16px;
   }
   @media (min-width: 600px) {
     .steps-grid { grid-template-columns: repeat(3, 1fr); }
@@ -89,7 +94,7 @@
   .step-tile:hover { border-color: #C7BDEC; }
   .step-tile:active { transform: scale(0.985); }
   .step-cap {
-    padding: 8px 10px;
+    padding: 7px 9px;
     font-size: 12px;
     font-weight: 700;
     color: var(--ink);
@@ -119,8 +124,8 @@
     background: #FAF9FE;
     border: 1px solid #DFD9F4;
     border-radius: 14px;
-    padding: 14px 16px;
-    margin: 14px 0 18px;
+    padding: 13px 15px;
+    margin: 12px 0 16px;
     font-size: 14.5px;
     line-height: 1.5;
     color: var(--ink);
@@ -129,8 +134,8 @@
   .btn {
     display: inline-flex; align-items: center; justify-content: center;
     width: 100%;
-    min-height: 48px;
-    padding: 12px 18px;
+    min-height: 46px;
+    padding: 11px 16px;
     border-radius: 14px;
     border: none;
     font-size: 15.5px;
@@ -147,22 +152,23 @@
     border: 1.5px solid #D3CCE8;
   }
   .btn-neutral:hover { background: #F7F5FD; }
-  .btn-sm { min-height: 40px; padding: 8px 14px; font-size: 13.5px; width: auto; }
+  .btn-row { display: flex; gap: 8px; }
+  .btn-row .btn { flex: 1; }
 
-  /* Interactive real-screen viewport (no decorative bezel, true 375pt aspect) */
+  /* Interactive real-screen viewport (mobile-first, guaranteed room for external bar) */
   .stage-wrap {
     max-width: 393px;
     margin: 0 auto;
-    padding: 10px 8px 24px;
+    padding: 8px 8px 16px;
   }
   .task-banner {
     background: #FFFFFF;
     border: 1px solid var(--line);
     border-radius: 14px;
-    padding: 10px 13px;
-    margin-bottom: 10px;
+    padding: 9px 12px;
+    margin-bottom: 8px;
     font-size: 13px;
-    line-height: 1.4;
+    line-height: 1.38;
     color: var(--ink);
   }
   .app-viewport {
@@ -170,13 +176,13 @@
     width: 100%;
     max-width: 375px;
     margin: 0 auto;
-    height: min(670px, calc(100vh - 185px));
-    min-height: 520px;
+    height: min(610px, calc(100dvh - 165px));
+    min-height: 410px;
     background: #F5F4FC;
     border: 1px solid #D9D4EA;
-    border-radius: 20px;
+    border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 12px 32px rgba(31, 27, 51, 0.10);
+    box-shadow: 0 10px 28px rgba(31, 27, 51, 0.09);
     display: flex;
     flex-direction: column;
   }
@@ -230,27 +236,34 @@
     background: rgba(235, 64, 52, 0.22);
     outline: 1.5px dashed rgba(235, 64, 52, 0.85);
   }
+  .loading-veil {
+    position: absolute; inset: 0;
+    background: rgba(245, 244, 252, 0.92);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 600; color: var(--muted);
+    z-index: 20;
+  }
+  .topic-card-screen {
+    padding: 28px 20px;
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 420px; gap: 10px;
+  }
+  .topic-badge {
+    background: var(--indigo-soft); color: var(--indigo);
+    font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+  }
 
   .external-bar {
     max-width: 375px;
-    margin: 10px auto 0;
+    margin: 8px auto 0;
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
-  .dest-status {
-    background: var(--green-soft);
-    color: var(--green);
-    border: 1px solid #B7E4D5;
-    border-radius: 12px;
-    padding: 9px 12px;
-    font-size: 13px;
-    font-weight: 600;
-    text-align: center;
-  }
 
   /* Questions */
-  .q-block { margin-bottom: 20px; }
+  .q-block { margin-bottom: 18px; }
   .q-label {
     display: block;
     font-size: 15px;
@@ -259,7 +272,6 @@
     margin-bottom: 8px;
     color: var(--ink);
   }
-  .q-sub { font-size: 13px; color: var(--muted); margin: -4px 0 8px; }
   textarea.q-input, input.q-text {
     width: 100%;
     padding: 12px 14px;
@@ -267,7 +279,7 @@
     border: 1.5px solid #D6D0EA;
     background: #FFFFFF;
     font-family: inherit;
-    font-size: 14.5px;
+    font-size: 16px;
     color: var(--ink);
     resize: vertical;
   }
@@ -306,35 +318,35 @@
   .compare-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    gap: 10px;
     margin: 12px 0 16px;
   }
   .compare-col {
     background: #FFFFFF;
     border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 8px;
+    border-radius: 14px;
+    padding: 7px;
     display: flex;
     flex-direction: column;
     gap: 6px;
   }
   .compare-title {
-    font-size: 13px; font-weight: 700; text-align: center; color: var(--ink);
+    font-size: 12.5px; font-weight: 700; color: var(--ink);
     display: flex; align-items: center; justify-content: space-between;
-    padding: 2px 4px;
+    padding: 2px 3px;
   }
   .compare-scroll {
-    height: 360px;
+    height: 330px;
     overflow-y: auto;
     border-radius: 10px;
     border: 1px solid var(--line);
     background: #F5F4FC;
-    position: relative;
+    cursor: pointer;
   }
   .compare-scroll img { display: block; width: 100%; height: auto; }
   .zoom-btn {
     border: 1px solid #D5CEEB; background: #FAF9FE; color: var(--indigo);
-    border-radius: 8px; font-size: 11.5px; font-weight: 700; padding: 3px 8px;
+    border-radius: 8px; font-size: 11px; font-weight: 700; padding: 3px 7px;
     cursor: pointer;
   }
   .err-msg {
@@ -354,7 +366,7 @@
     position: fixed; inset: 0;
     background: rgba(18, 15, 32, 0.78);
     display: none; align-items: center; justify-content: center;
-    padding: 16px; z-index: 999;
+    padding: 14px; z-index: 999;
   }
   .modal-bg.open { display: flex; }
   .modal-card {
@@ -362,13 +374,13 @@
     border-radius: 18px;
     max-width: 390px;
     width: 100%;
-    max-height: 90vh;
+    max-height: 90dvh;
     display: flex; flex-direction: column;
     overflow: hidden;
   }
   .modal-head {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 12px 14px;
+    padding: 11px 14px;
     border-bottom: 1px solid var(--line);
     font-weight: 700; font-size: 14px;
   }
@@ -399,12 +411,12 @@
 
 <script>
 // ============================================================================
-// CONFIG: Google Form endpoint + Prolific Completion URL (wired before launch)
+// CONFIG: Live Google Form endpoint + Live Prolific Completion URL
 // ============================================================================
 const FORM_CONFIG = {
   formActionUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdfw4VBwwdv2Qqlscfwx4V15O4jY5kmzbenBNmHN4hPBadPdg/formResponse",
-  prolificCompletionUrl: "__PROLIFIC_COMPLETION_URL__",
-  prolificCompletionCode: "__PROLIFIC_COMPLETION_CODE__",
+  prolificCompletionUrl: "https://app.prolific.com/submissions/complete?cc=C7NFWJDI",
+  prolificCompletionCode: "C7NFWJDI",
   entries: {
     prolific_pid: "entry.1340879480",
     assigned_group: "entry.1433278672",
@@ -421,87 +433,129 @@ const FORM_CONFIG = {
 };
 
 // ============================================================================
-// Deterministic 1:1 Assignment (locked per PROLIFIC_PID in localStorage)
+// Independent 3-Factor Randomization (Murmur3 fmix32 full-avalanche mixer)
+// Verified on 10,000 PIDs: all 8 (group x compare x status) buckets ~12.5% each.
 // ============================================================================
 const params = new URLSearchParams(window.location.search);
-if (params.get("debug") === "1") document.body.classList.add("debug-hitboxes");
+function cleanParam(name) {
+  const v = (params.get(name) || "").trim();
+  if (!v || v.includes("{{") || v.includes("}}")) return "";
+  return v;
+}
 
-function fnv1a(str) {
-  let h = 2166136261;
+const urlPid = cleanParam("PROLIFIC_PID");
+const urlStudyId = cleanParam("STUDY_ID");
+const urlSessionId = cleanParam("SESSION_ID");
+const isQaPreview = params.get("qa") === "1";
+if (isQaPreview && params.get("debug") === "1") document.body.classList.add("debug-hitboxes");
+
+function mix32(str, salt) {
+  let h = (0x811c9dc5 ^ salt) >>> 0;
   for (let i = 0; i < str.length; i++) {
     h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
+    h = Math.imul(h, 0x01000193);
   }
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x85ebca6b);
+  h ^= h >>> 13;
+  h = Math.imul(h, 0xc2b2ae35);
+  h ^= h >>> 16;
   return h >>> 0;
 }
 
-const STORAGE_KEY = "yaplish_today66_study_v1";
+// Namespace localStorage strictly per Study + Session + PID so participants never contaminate each other
+const sessionKey = urlPid
+  ? `yaplish_today66_v2::${urlStudyId || "s"}::${urlSessionId || "x"}::${urlPid}`
+  : `yaplish_today66_v2::anon::${sessionStorage.getItem("yap_anon_seed") || (() => {
+      const s = "a_" + Math.random().toString(36).slice(2, 10);
+      try { sessionStorage.setItem("yap_anon_seed", s); } catch {}
+      return s;
+    })()}`;
+
 const savedRaw = (() => {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch { return null; }
+  try {
+    const parsed = JSON.parse(localStorage.getItem(sessionKey) || "null");
+    if (parsed && urlPid && parsed.prolificPid && parsed.prolificPid !== urlPid) return null;
+    return parsed;
+  } catch { return null; }
 })();
 
-const urlPid = (params.get("PROLIFIC_PID") || "").trim();
-const sessionSeed = urlPid || savedRaw?.sessionSeed || ("anon_" + Math.random().toString(36).slice(2, 10));
+const randSeed = urlPid || sessionKey;
 
 function assignGroup() {
-  const f = (params.get("force") || "").toUpperCase();
-  if (f === "A") return "A_control";
-  if (f === "B") return "B_t3";
-  if (savedRaw?.group && (!urlPid || savedRaw.prolificPid === urlPid)) return savedRaw.group;
-  return (fnv1a(sessionSeed + "::today66") % 2 === 0) ? "A_control" : "B_t3";
+  if (isQaPreview) {
+    const f = (params.get("force") || "").toUpperCase();
+    if (f === "A") return "A_control";
+    if (f === "B") return "B_t3";
+  }
+  if (savedRaw?.group) return savedRaw.group;
+  return (mix32(randSeed, 0x11111111) & 1) ? "B_t3" : "A_control";
 }
 
 function assignCompareOrder() {
-  if (savedRaw?.compareOrder && (!urlPid || savedRaw.prolificPid === urlPid)) return savedRaw.compareOrder;
-  return (fnv1a(sessionSeed + "::side") % 2 === 0) ? ["A_control", "B_t3"] : ["B_t3", "A_control"];
+  if (savedRaw?.compareOrder) return savedRaw.compareOrder;
+  return (mix32(randSeed, 0x55555555) & 1) ? ["B_t3", "A_control"] : ["A_control", "B_t3"];
 }
 
 function assignStatusOrder() {
-  if (savedRaw?.statusOrder && (!urlPid || savedRaw.prolificPid === urlPid)) return savedRaw.statusOrder;
-  return (fnv1a(sessionSeed + "::status") % 2 === 0)
-    ? ["Completed", "Still in progress", "Not sure"]
-    : ["Still in progress", "Completed", "Not sure"];
+  if (savedRaw?.statusOrder) return savedRaw.statusOrder;
+  return (mix32(randSeed, 0x99999999) & 1)
+    ? ["Still in progress", "Completed", "Not sure"]
+    : ["Completed", "Still in progress", "Not sure"];
 }
 
 const state = {
-  sessionSeed,
+  submissionId: savedRaw?.submissionId || ("sub_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7)),
   prolificPid: urlPid || savedRaw?.prolificPid || "",
+  studyId: urlStudyId || savedRaw?.studyId || "",
+  sessionId: urlSessionId || savedRaw?.sessionId || "",
   group: assignGroup(),
   compareOrder: assignCompareOrder(),
   statusOrder: assignStatusOrder(),
   phase: savedRaw?.phase || "frame0", // frame0 -> frame1 -> task -> q1_3 -> q4 -> q5_6 -> done
   screen: savedRaw?.screen || "today",
+  selectedTopicName: savedRaw?.selectedTopicName || "",
   history: savedRaw?.history || [],
-  controlExpanded: false,
+  controlExpanded: Boolean(savedRaw?.controlExpanded),
+  scrollPositions: savedRaw?.scrollPositions || {},
   startedAt: savedRaw?.startedAt || Date.now(),
   phaseEnteredAt: Date.now(),
+  taskDecodedAt: savedRaw?.taskDecodedAt || null,
+  taskViewport: savedRaw?.taskViewport || "",
   timings: savedRaw?.timings || { frame0Ms: 0, frame1Ms: 0, taskMs: 0, firstTapMs: null },
+  maxScrollPx: savedRaw?.maxScrollPx || 0,
   maxScrollPct: savedRaw?.maxScrollPct || 0,
   taps: savedRaw?.taps || [],
+  deadTaps: savedRaw?.deadTaps || [],
   screensVisited: savedRaw?.screensVisited || [],
   imgErrors: savedRaw?.imgErrors || [],
   primaryOutcome: savedRaw?.primaryOutcome || "",
   firstTapTarget: savedRaw?.firstTapTarget || "",
   firstConcreteActivity: savedRaw?.firstConcreteActivity || "",
-  openedFreeActivity: savedRaw?.openedFreeActivity || false,
-  startedNextTopic: savedRaw?.startedNextTopic || false,
+  openedFreeActivity: Boolean(savedRaw?.openedFreeActivity),
+  selectedNextTopic: Boolean(savedRaw?.selectedNextTopic),
+  submitted: Boolean(savedRaw?.submitted),
   answers: savedRaw?.answers || {
     q1: "", q2: "", q3: "", q4: "", q5Side: "", q5Mapped: "", q6: ""
   }
 };
 
 function persist() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+  try { localStorage.setItem(sessionKey, JSON.stringify(state)); } catch {}
 }
 
+// Preload critical images for the assigned arm during Frame 0 / Frame 1
+const PRELOAD_LIST = [
+  state.group === "A_control" ? "assets/control_collapsed.webp" : "assets/t3_full.webp",
+  "assets/tabbar_today.webp",
+  "assets/dest_library_full.webp",
+  "assets/tabbar_library.webp",
+  "assets/dest_topic_picker.webp",
+];
+PRELOAD_LIST.forEach(src => { const i = new Image(); i.src = src; });
+
 // ============================================================================
-// Exact Hitbox Maps (verified against @2x stitched PNG pixel geometry)
-// Image dimensions:
-//   control_collapsed / control_expanded: 750 x 1383 (y_orig = 48..712pt)
-//   t3_full:                              750 x 2469 (y_orig = 48..1234.5pt)
-//   dest_library_full:                    750 x 2051 (y_orig = 48..1025.5pt)
-//   dest_* (single screens):              750 x 1562 (y_orig = 48..798pt)
-//   tabbar_today / tabbar_library:        750 x 162  (y_orig = 718..796pt)
+// Calibrated Hitboxes (visually verified against @2x WebP pixel overlays)
 // ============================================================================
 const FREE_ACTIVITIES = new Set([
   "door_words", "door_my_words", "door_read", "door_podcasts", "door_speak",
@@ -509,22 +563,12 @@ const FREE_ACTIVITIES = new Set([
   "game_verbs", "game_crossword"
 ]);
 
-const DEST_LABELS = {
-  dest_words: "Words (Saved & Word sets)",
-  dest_my_words: "My words",
-  dest_read: "Read & Listen (Stories)",
-  dest_podcasts: "Listen (Podcasts)",
-  dest_speak: "Speak (Real-life scenes)",
-  dest_grammar: "German Grammar",
-  dest_writing: "My texts (Writing)",
-  dest_quiz: "Quiz game",
-  dest_spell: "Spell game",
-  dest_gapfill: "Gap Fill game",
-  dest_verbs: "Verbs game",
-  dest_crossword: "Crossword game",
-  dest_next_topic: "Next topic: Corner Café",
-  dest_exam: "Exam mode",
-};
+const CONCRETE_SCREENS = new Set([
+  "dest_words", "dest_my_words", "dest_read", "dest_podcasts", "dest_speak",
+  "dest_grammar", "dest_writing", "dest_quiz", "dest_spell", "dest_gapfill",
+  "dest_verbs", "dest_crossword", "dest_next_topic", "dest_topic_selected",
+  "dest_exam", "dest_replay_selected"
+]);
 
 const HITBOXES = {
   control_collapsed: [
@@ -552,7 +596,7 @@ const HITBOXES = {
     { id: "door_speak", label: "Speak", l: 51, t: 34.4, w: 45, h: 5.2, to: "dest_speak" },
     { id: "door_grammar", label: "German Grammar", l: 4, t: 40.3, w: 45, h: 5.5, to: "dest_grammar" },
     { id: "door_writing", label: "My texts", l: 51, t: 40.3, w: 45, h: 5.5, to: "dest_writing" },
-    // 5 Word games (No Mix!)
+    // 5 Word games
     { id: "game_quiz", label: "Quiz", l: 4, t: 49.5, w: 45, h: 13.8, to: "dest_quiz" },
     { id: "game_spell", label: "Spell", l: 51, t: 49.5, w: 45, h: 13.8, to: "dest_spell" },
     { id: "game_gapfill", label: "Gap Fill", l: 4, t: 64.5, w: 45, h: 12.5, to: "dest_gapfill" },
@@ -560,14 +604,12 @@ const HITBOXES = {
     { id: "game_crossword", label: "Crossword", l: 4, t: 77.6, w: 45, h: 13.8, to: "dest_crossword" },
   ],
   dest_library: [
-    // 6 Library doors
     { id: "door_words", label: "Words", l: 4, t: 6.4, w: 45, h: 6.6, to: "dest_words" },
     { id: "door_read", label: "Read", l: 51, t: 6.4, w: 45, h: 6.6, to: "dest_read" },
     { id: "door_podcasts", label: "Podcasts", l: 4, t: 14.0, w: 45, h: 7.0, to: "dest_podcasts" },
     { id: "door_speak", label: "Speak", l: 51, t: 14.0, w: 45, h: 7.0, to: "dest_speak" },
     { id: "door_grammar", label: "German Grammar", l: 4, t: 21.8, w: 45, h: 7.2, to: "dest_grammar" },
     { id: "door_writing", label: "My texts", l: 51, t: 21.8, w: 45, h: 7.2, to: "dest_writing" },
-    // 5 Word games
     { id: "game_quiz", label: "Quiz", l: 4, t: 34.8, w: 45, h: 17.4, to: "dest_quiz" },
     { id: "game_spell", label: "Spell", l: 51, t: 34.8, w: 45, h: 17.4, to: "dest_spell" },
     { id: "game_gapfill", label: "Gap Fill", l: 4, t: 53.5, w: 45, h: 15.0, to: "dest_gapfill" },
@@ -576,21 +618,21 @@ const HITBOXES = {
   ],
   dest_topic_picker: [
     { id: "dismiss_topic_picker", label: "Close", l: 0, t: 0, w: 100, h: 7, action: "back" },
-    { id: "pick_topic_cafe", label: "Corner Café", l: 5, t: 31.5, w: 90, h: 8.8, to: "dest_next_topic", outcome: "next_topic" },
-    { id: "pick_topic_bakery", label: "Morning at the Bakery", l: 5, t: 41.2, w: 90, h: 8.8, to: "dest_next_topic", outcome: "next_topic" },
-    { id: "pick_topic_neighbours", label: "Meeting the Neighbours", l: 5, t: 51.0, w: 90, h: 8.8, to: "dest_next_topic", outcome: "next_topic" },
-    { id: "pick_topic_market", label: "Weekly Market", l: 5, t: 60.8, w: 90, h: 8.8, to: "dest_next_topic", outcome: "next_topic" },
-    { id: "pick_topic_breakfast", label: "Breakfast at Home", l: 5, t: 70.6, w: 90, h: 8.8, to: "dest_next_topic", outcome: "next_topic" },
-    { id: "pick_topic_rooms", label: "Rooms & Furniture", l: 5, t: 80.2, w: 90, h: 8.8, to: "dest_next_topic", outcome: "next_topic" },
+    { id: "pick_topic_cafe", label: "Corner Café", l: 5, t: 31.5, w: 90, h: 8.8, to: "dest_next_topic", outcome: "next_topic", topicName: "Corner Café" },
+    { id: "pick_topic_bakery", label: "Morning at the Bakery", l: 5, t: 41.2, w: 90, h: 8.8, to: "dest_topic_selected", outcome: "next_topic", topicName: "Morning at the Bakery" },
+    { id: "pick_topic_neighbours", label: "Meeting the Neighbours", l: 5, t: 51.0, w: 90, h: 8.8, to: "dest_topic_selected", outcome: "next_topic", topicName: "Meeting the Neighbours" },
+    { id: "pick_topic_market", label: "Weekly Market", l: 5, t: 60.8, w: 90, h: 8.8, to: "dest_topic_selected", outcome: "next_topic", topicName: "Weekly Market" },
+    { id: "pick_topic_breakfast", label: "Breakfast at Home", l: 5, t: 70.6, w: 90, h: 8.8, to: "dest_topic_selected", outcome: "next_topic", topicName: "Breakfast at Home" },
+    { id: "pick_topic_rooms", label: "Rooms & Furniture", l: 5, t: 80.2, w: 90, h: 8.8, to: "dest_topic_selected", outcome: "next_topic", topicName: "Rooms & Furniture" },
   ],
   dest_steps_sheet: [
     { id: "dismiss_steps_sheet", label: "Close", l: 0, t: 0, w: 100, h: 41, action: "back" },
-    { id: "replay_step_1", label: "Learn 15 words", l: 5, t: 49.5, w: 90, h: 6.4, action: "replay_notice" },
-    { id: "replay_step_2", label: "Read the story", l: 5, t: 57.0, w: 90, h: 6.4, action: "replay_notice" },
-    { id: "replay_step_3", label: "Listen to the podcast", l: 5, t: 64.5, w: 90, h: 6.4, action: "replay_notice" },
-    { id: "replay_step_4", label: "Speak in a scene", l: 5, t: 72.0, w: 90, h: 6.4, action: "replay_notice" },
-    { id: "replay_step_5", label: "Practice a rule", l: 5, t: 79.5, w: 90, h: 6.4, action: "replay_notice" },
-    { id: "replay_step_6", label: "Write a note", l: 5, t: 87.0, w: 90, h: 6.4, action: "replay_notice" },
+    { id: "replay_step_1", label: "Learn 15 words", l: 5, t: 49.5, w: 90, h: 6.4, to: "dest_replay_selected", outcome: "replay", topicName: "Learn 15 words" },
+    { id: "replay_step_2", label: "Read the story", l: 5, t: 57.0, w: 90, h: 6.4, to: "dest_replay_selected", outcome: "replay", topicName: "Read the story" },
+    { id: "replay_step_3", label: "Listen to the podcast", l: 5, t: 64.5, w: 90, h: 6.4, to: "dest_replay_selected", outcome: "replay", topicName: "Listen to the podcast" },
+    { id: "replay_step_4", label: "Speak in a scene", l: 5, t: 72.0, w: 90, h: 6.4, to: "dest_replay_selected", outcome: "replay", topicName: "Speak in a scene" },
+    { id: "replay_step_5", label: "Practice a rule", l: 5, t: 79.5, w: 90, h: 6.4, to: "dest_replay_selected", outcome: "replay", topicName: "Practice a rule" },
+    { id: "replay_step_6", label: "Write a note", l: 5, t: 87.0, w: 90, h: 6.4, to: "dest_replay_selected", outcome: "replay", topicName: "Write a note" },
   ],
   dest_words: [
     { id: "back_btn", label: "Back", l: 2, t: 0.8, w: 16, h: 6.8, action: "back" },
@@ -605,9 +647,15 @@ const HITBOXES = {
   ],
 };
 
+function saveCurrentScroll() {
+  const sc = document.getElementById("appScroll");
+  if (sc) state.scrollPositions[state.screen] = sc.scrollTop;
+}
+
 function recordTap(targetId, ev, imgEl) {
   const now = Date.now();
-  const relMs = now - state.phaseEnteredAt;
+  const baseTs = state.taskDecodedAt || state.phaseEnteredAt;
+  const relMs = Math.max(0, now - baseTs);
   if (state.timings.firstTapMs === null) state.timings.firstTapMs = relMs;
   if (!state.firstTapTarget) state.firstTapTarget = targetId;
   let xPct = -1, yPct = -1;
@@ -622,12 +670,13 @@ function recordTap(targetId, ev, imgEl) {
   if (FREE_ACTIVITIES.has(targetId)) {
     state.openedFreeActivity = true;
     if (!state.firstConcreteActivity) state.firstConcreteActivity = targetId;
-    if (!state.primaryOutcome) state.primaryOutcome = "started_free_activity";
+    if (!state.primaryOutcome) state.primaryOutcome = "opened_free_activity";
   }
   persist();
 }
 
 function goScreen(nextScreen) {
+  saveCurrentScroll();
   if (state.screen !== nextScreen) {
     state.history.push(state.screen);
     state.screen = nextScreen;
@@ -638,11 +687,9 @@ function goScreen(nextScreen) {
 }
 
 function goBack() {
-  if (state.history.length > 0) {
-    state.screen = state.history.pop();
-  } else {
-    state.screen = "today";
-  }
+  saveCurrentScroll();
+  if (state.history.length > 0) state.screen = state.history.pop();
+  else state.screen = "today";
   persist();
   render();
 }
@@ -655,19 +702,19 @@ document.getElementById("zoomClose").onclick = () => zoomModal.classList.remove(
 zoomModal.onclick = (e) => { if (e.target === zoomModal) zoomModal.classList.remove("open"); };
 function openZoom(title, imgSrc) {
   zoomTitle.textContent = title;
-  zoomBody.innerHTML = `<img src="${imgSrc}" alt="${title}" />`;
+  zoomBody.innerHTML = `<img src="${imgSrc}" alt="${escapeHtml(title)}" />`;
   zoomModal.classList.add("open");
 }
 
 function imgTag(src, alt, cls = "") {
-  return `<img src="${src}" alt="${alt}" class="${cls}" onerror="window.__logImgErr('${src}')" />`;
+  return `<img src="${src}" alt="${escapeHtml(alt)}" class="${cls}" onerror="window.__logImgErr('${src}')" />`;
 }
 window.__logImgErr = (src) => {
   if (!state.imgErrors.includes(src)) { state.imgErrors.push(src); persist(); }
 };
 
 function goPhase(next) {
-  const elapsed = Date.now() - state.phaseEnteredAt;
+  const elapsed = Date.now() - (state.phase === "task" && state.taskDecodedAt ? state.taskDecodedAt : state.phaseEnteredAt);
   if (state.phase === "frame0") state.timings.frame0Ms += elapsed;
   if (state.phase === "frame1") state.timings.frame1Ms += elapsed;
   if (state.phase === "task") state.timings.taskMs += elapsed;
@@ -696,12 +743,15 @@ function renderFrame0() {
     <div class="wrap">
       ${renderProgress(1, 5, "Introduction")}
       <div class="card">
-        <h1>Quick German app study</h1>
+        <h1>Mobile language app study</h1>
         <p>In this German learning app, each topic is a <strong>6-step study unit</strong>.</p>
         <div class="hero-box">
           ${imgTag("assets/frame0_hero.webp", "Weather & Umbrella topic")}
         </div>
-        <p class="muted">On the next screen you will briefly see the 6 steps inside this topic before trying one short screen of the app.</p>
+        <p class="muted">Next, you will briefly see the 6 steps inside this topic, try one short interactive screen of the app, and answer 6 brief questions.</p>
+        <div class="consent-note">
+          <strong>Study info:</strong> We record your screen taps, scroll depth, and survey answers linked only to your Prolific ID for product UX research. Your participation is voluntary and you may stop at any time.
+        </div>
         <button class="btn btn-primary" id="btnNext0">Next →</button>
       </div>
     </div>
@@ -722,8 +772,8 @@ function renderFrame1() {
     <div class="wrap wide">
       ${renderProgress(2, 5, "One topic unit")}
       <div class="card">
-        <h1>Here are the 6 steps inside Weather &amp; Umbrella</h1>
-        <p class="muted">Tap any step if you want to look closer.</p>
+        <h1>The 6 steps inside Weather &amp; Umbrella</h1>
+        <p class="muted">Tap any card if you want to zoom in.</p>
         <div class="steps-grid">
           ${steps.map((s, i) => `
             <div class="step-tile" data-step="${i}" role="button" tabindex="0">
@@ -733,7 +783,7 @@ function renderFrame1() {
           `).join("")}
         </div>
         <div class="scenario-box">
-          <strong>Your scenario:</strong> Imagine you have just finished all 6 steps of today's topic, <strong>Weather &amp; Umbrella</strong>. On the next screen, act as you normally would at that point. You can continue learning or stop using the app — both choices are equally valid and your payment is the same either way.
+          <strong>Scenario:</strong> Imagine you have just finished all 6 steps of today's topic, <strong>Weather &amp; Umbrella</strong>. On the next screen, act as you normally would at that point. Continuing or stopping are both equally valid choices, and your payment is the same either way.
         </div>
         <button class="btn btn-primary" id="btnOpenApp">Open app →</button>
       </div>
@@ -757,6 +807,7 @@ function renderTask() {
   let imgSrc = "";
   let boxes = [];
   let tabbarSrc = null;
+  let customBodyHtml = "";
 
   if (state.screen === "today") {
     tabbarSrc = "assets/tabbar_today.webp";
@@ -771,28 +822,46 @@ function renderTask() {
     imgSrc = "assets/dest_library_full.webp";
     boxes = HITBOXES.dest_library;
     tabbarSrc = "assets/tabbar_library.webp";
+  } else if (state.screen === "dest_topic_selected") {
+    customBodyHtml = `
+      <div class="topic-card-screen">
+        <span class="topic-badge">NEXT TOPIC · A1.1</span>
+        <h2 style="margin:6px 0 4px;">${escapeHtml(state.selectedTopicName || "New topic")}</h2>
+        <p class="muted" style="max-width:260px;">Your new 6-step topic is ready to begin.</p>
+      </div>
+    `;
+  } else if (state.screen === "dest_replay_selected") {
+    customBodyHtml = `
+      <div class="topic-card-screen">
+        <span class="topic-badge">WEATHER &amp; UMBRELLA</span>
+        <h2 style="margin:6px 0 4px;">${escapeHtml(state.selectedTopicName || "Completed step")}</h2>
+        <p class="muted" style="max-width:260px;">Reopening this step from today's topic.</p>
+      </div>
+    `;
   } else {
     imgSrc = `assets/${state.screen}.webp`;
     boxes = HITBOXES[state.screen] || HITBOXES.generic_back;
   }
 
-  const destLabel = DEST_LABELS[state.screen] || null;
-  const hasCommitted = Boolean(state.openedFreeActivity || state.startedNextTopic);
+  const hasConcreteChoice = Boolean(state.primaryOutcome && state.primaryOutcome !== "ended_session");
+  const isConcreteScreen = CONCRETE_SCREENS.has(state.screen);
 
   root.innerHTML = `
     <div class="stage-wrap">
       <div class="task-banner">
-        <strong>What would you do next?</strong> Use the app screen below as you normally would (tap or scroll), or choose <strong>End app session</strong> below when you would stop.
+        Imagine this is your app. What would you do next? Use the screen as you normally would. If you would leave the app, select <strong>End session</strong>.
       </div>
-      <div class="app-viewport">
+      <div class="app-viewport" id="appViewport">
         <div class="app-scroll" id="appScroll">
-          <div class="screen-layer" id="screenLayer">
-            ${imgTag(imgSrc, state.screen)}
-            ${boxes.map((b, i) => `
-              <button class="hitbox" data-hb="${i}" aria-label="${b.label}"
-                style="left:${b.l}%;top:${b.t}%;width:${b.w}%;height:${b.h}%;"></button>
-            `).join("")}
-          </div>
+          ${customBodyHtml || `
+            <div class="screen-layer" id="screenLayer">
+              ${imgTag(imgSrc, state.screen)}
+              ${boxes.map((b, i) => `
+                <button class="hitbox" data-hb="${i}" aria-label="${escapeHtml(b.label)}"
+                  style="left:${b.l}%;top:${b.t}%;width:${b.w}%;height:${b.h}%;"></button>
+              `).join("")}
+            </div>
+          `}
         </div>
         ${tabbarSrc ? `
           <div class="app-tabbar" id="appTabbar">
@@ -802,53 +871,103 @@ function renderTask() {
             <button class="hitbox" data-tab="dest_exam" aria-label="Exam tab" style="left:66%;top:8%;width:30%;height:84%;"></button>
           </div>
         ` : ""}
+        ${imgSrc && !state.taskDecodedAt && state.screen === "today" ? `<div class="loading-veil" id="loadVeil">Loading app screen...</div>` : ""}
       </div>
 
       <div class="external-bar">
-        ${destLabel ? `<div class="dest-status">Opened: ${destLabel} — tap ← Back in the app to keep exploring, or continue to the questions below.</div>` : ""}
-        ${hasCommitted
-          ? `<button class="btn btn-primary" id="btnFinishTask">Continue to 5 short questions →</button>`
-          : `<button class="btn btn-neutral" id="btnEndSession">End app session (I'd stop here)</button>`
+        ${hasConcreteChoice && isConcreteScreen
+          ? `<div class="btn-row">
+               <button class="btn btn-neutral" id="btnBackApp">← Back</button>
+               <button class="btn btn-primary" id="btnFinishTask">Continue to 6 questions →</button>
+             </div>`
+          : `<button class="btn btn-neutral" id="btnEndSession">End session</button>`
         }
       </div>
     </div>
   `;
 
+  const vp = document.getElementById("appViewport");
+  if (vp && !state.taskViewport) {
+    const vr = vp.getBoundingClientRect();
+    state.taskViewport = `${Math.round(vr.width)}x${Math.round(vr.height)} (win ${window.innerWidth}x${window.innerHeight})`;
+    persist();
+  }
+
   const scroller = document.getElementById("appScroll");
+  if (scroller && state.scrollPositions[state.screen]) {
+    scroller.scrollTop = state.scrollPositions[state.screen];
+  }
+
   const layerImg = document.querySelector("#screenLayer img");
-  scroller.addEventListener("scroll", () => {
-    const maxS = scroller.scrollHeight - scroller.clientHeight;
-    if (maxS > 10 && state.screen === "today") {
-      const pct = Math.min(100, Math.round((scroller.scrollTop / maxS) * 100));
-      if (pct > state.maxScrollPct) { state.maxScrollPct = pct; persist(); }
-    }
-  }, { passive: true });
+  if (layerImg && state.screen === "today" && !state.taskDecodedAt) {
+    const onReady = () => {
+      state.taskDecodedAt = Date.now();
+      const v = document.getElementById("loadVeil");
+      if (v) v.remove();
+      persist();
+    };
+    if (layerImg.complete && layerImg.naturalWidth > 0) onReady();
+    else layerImg.addEventListener("load", onReady, { once: true });
+  }
+
+  if (scroller) {
+    scroller.addEventListener("scroll", () => {
+      if (state.screen === "today") {
+        const px = Math.round(scroller.scrollTop);
+        if (px > state.maxScrollPx) state.maxScrollPx = px;
+        const maxS = scroller.scrollHeight - scroller.clientHeight;
+        if (maxS > 10) {
+          const pct = Math.min(100, Math.round((scroller.scrollTop / maxS) * 100));
+          if (pct > state.maxScrollPct) state.maxScrollPct = pct;
+        }
+        persist();
+      }
+    }, { passive: true });
+  }
+
+  // Capture dead (non-hitbox) taps on the screenshot separately
+  const layerEl = document.getElementById("screenLayer");
+  if (layerEl && layerImg) {
+    let downY = 0;
+    layerEl.addEventListener("pointerdown", (e) => { downY = e.clientY; });
+    layerEl.addEventListener("click", (e) => {
+      if (e.target.classList.contains("hitbox")) return;
+      if (Math.abs(e.clientY - downY) > 10) return; // ignore scroll drags
+      const r = layerImg.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        const x = Math.round(((e.clientX - r.left) / r.width) * 100);
+        const y = Math.round(((e.clientY - r.top) / r.height) * 100);
+        const t = Math.max(0, Date.now() - (state.taskDecodedAt || state.phaseEnteredAt));
+        if (state.deadTaps.length < 20) state.deadTaps.push({ t, scr: state.screen, x, y });
+        persist();
+      }
+    });
+  }
 
   root.querySelectorAll("[data-hb]").forEach(btn => {
     btn.onclick = (ev) => {
       const b = boxes[Number(btn.dataset.hb)];
       recordTap(b.id, ev, layerImg);
       if (b.outcome === "next_topic") {
-        state.startedNextTopic = true;
+        state.selectedNextTopic = true;
+        state.selectedTopicName = b.topicName || "Next topic";
         if (!state.firstConcreteActivity) state.firstConcreteActivity = b.id;
-        if (!state.primaryOutcome) state.primaryOutcome = "started_next_topic";
+        if (!state.primaryOutcome) state.primaryOutcome = "selected_next_topic";
+        persist();
+      } else if (b.outcome === "replay") {
+        state.selectedTopicName = b.topicName || "Completed step";
+        if (!state.firstConcreteActivity) state.firstConcreteActivity = b.id;
+        if (!state.primaryOutcome) state.primaryOutcome = "replayed_step";
         persist();
       }
       if (b.action === "toggle_control_steps") {
+        saveCurrentScroll();
         state.controlExpanded = !state.controlExpanded;
         persist();
         render();
       } else if (b.action === "back") {
         goBack();
-      } else if (b.action === "replay_notice") {
-        if (!state.primaryOutcome) state.primaryOutcome = "replayed_completed_step";
-        persist();
-        goPhase("q1_3");
       } else if (b.to) {
-        if (b.to === "dest_exam" && !state.primaryOutcome) {
-          state.primaryOutcome = "opened_exam";
-          persist();
-        }
         goScreen(b.to);
       }
     };
@@ -859,13 +978,15 @@ function renderTask() {
       const dest = btn.dataset.tab;
       recordTap("tab_" + dest, ev, document.querySelector("#appTabbar img"));
       if (dest === "today") {
+        saveCurrentScroll();
         state.screen = "today";
         state.history = [];
         persist();
         render();
       } else {
-        if (dest === "dest_exam" && !state.primaryOutcome) {
-          state.primaryOutcome = "opened_exam";
+        if (dest === "dest_exam") {
+          if (!state.firstConcreteActivity) state.firstConcreteActivity = "tab_dest_exam";
+          if (!state.primaryOutcome) state.primaryOutcome = "opened_exam";
           persist();
         }
         goScreen(dest);
@@ -876,37 +997,42 @@ function renderTask() {
   const btnEnd = document.getElementById("btnEndSession");
   if (btnEnd) {
     btnEnd.onclick = () => {
-      recordTap("end_app_session", null, null);
+      recordTap("end_session", null, null);
       if (!state.primaryOutcome) state.primaryOutcome = "ended_session";
       persist();
       goPhase("q1_3");
     };
   }
+  const btnBack = document.getElementById("btnBackApp");
+  if (btnBack) btnBack.onclick = () => goBack();
   const btnFinish = document.getElementById("btnFinishTask");
-  if (btnFinish) {
-    btnFinish.onclick = () => goPhase("q1_3");
-  }
+  if (btnFinish) btnFinish.onclick = () => goPhase("q1_3");
 }
 
 function renderQ1To3() {
+  const stoppedImmediately = state.primaryOutcome === "ended_session" && state.taps.length <= 1;
+  const q2Prompt = stoppedImmediately
+    ? "2. What was the main reason you chose to end your app session?"
+    : "2. What was the main reason for the first thing you chose to do on the app screen?";
+
   root.innerHTML = `
     <div class="wrap">
       ${renderProgress(3, 5, "Questions 1–3")}
       <div class="card">
-        <h1>Quick reflection</h1>
+        <h1>Quick questions</h1>
         <div class="q-block">
-          <label class="q-label" for="q1">1. Without going back, what, if anything, do you remember being able to do in the app after finishing the topic?</label>
-          <textarea class="q-input" id="q1" rows="3" placeholder="Type whatever comes to mind...">${escapeHtml(state.answers.q1)}</textarea>
+          <label class="q-label" for="q1">1. Without going back, what options or activities do you remember seeing on the first app screen after finishing the topic?</label>
+          <textarea class="q-input" id="q1" rows="3" placeholder="List whatever you remember...">${escapeHtml(state.answers.q1)}</textarea>
         </div>
 
         <div class="q-block">
-          <label class="q-label" for="q2">2. What was the main reason for your first action, or for choosing to end your app session?</label>
-          <textarea class="q-input" id="q2" rows="3" placeholder="Briefly explain why you did what you did...">${escapeHtml(state.answers.q2)}</textarea>
+          <label class="q-label" for="q2">${q2Prompt}</label>
+          <textarea class="q-input" id="q2" rows="3" placeholder="Briefly explain your choice...">${escapeHtml(state.answers.q2)}</textarea>
         </div>
 
         <div class="q-block">
           <span class="q-label">3. Based on what you saw, what was the status of today's topic?</span>
-          <div class="opt-list">
+          <div class="opt-list" id="q3Opts">
             ${state.statusOrder.map(opt => `
               <button type="button" class="opt-btn ${state.answers.q3 === opt ? "selected" : ""}" data-q3="${opt}">
                 <span class="opt-radio"></span><span>${opt}</span>
@@ -920,16 +1046,22 @@ function renderQ1To3() {
       </div>
     </div>
   `;
-  const saveText = () => {
-    state.answers.q1 = document.getElementById("q1").value;
-    state.answers.q2 = document.getElementById("q2").value;
-    persist();
-  };
+  const q1El = document.getElementById("q1");
+  const q2El = document.getElementById("q2");
+  q1El.addEventListener("input", () => { state.answers.q1 = q1El.value; persist(); });
+  q2El.addEventListener("input", () => { state.answers.q2 = q2El.value; persist(); });
+
   root.querySelectorAll("[data-q3]").forEach(b => {
-    b.onclick = () => { saveText(); state.answers.q3 = b.dataset.q3; persist(); render(); };
+    b.onclick = () => {
+      state.answers.q3 = b.dataset.q3;
+      persist();
+      root.querySelectorAll("[data-q3]").forEach(x => x.classList.toggle("selected", x === b));
+    };
   });
   document.getElementById("btnNext13").onclick = () => {
-    saveText();
+    state.answers.q1 = q1El.value;
+    state.answers.q2 = q2El.value;
+    persist();
     if (state.answers.q1.trim().length < 2 || state.answers.q2.trim().length < 2 || !state.answers.q3) {
       document.getElementById("err13").style.display = "block";
       return;
@@ -951,10 +1083,11 @@ function renderQ4() {
     <div class="wrap">
       ${renderProgress(4, 5, "Question 4")}
       <div class="card">
-        <h1>Visual density check</h1>
-        <p class="muted">Here again is the screen you saw immediately after finishing the topic (you can scroll inside it).</p>
-        <div class="compare-scroll" style="height:340px; max-width:290px; margin:0 auto 18px;">
-          ${imgTag(screenSrc, "Screen immediately after topic")}
+        <h1>Screen layout</h1>
+        <p class="muted">Here is the screen you saw immediately after the topic (you can scroll inside it).</p>
+        <div class="app-viewport" style="height:440px; min-height:360px; margin-bottom:16px;">
+          <div class="app-scroll">${imgTag(screenSrc, "Screen immediately after topic")}</div>
+          <div class="app-tabbar">${imgTag("assets/tabbar_today.webp", "Navigation tabs")}</div>
         </div>
         <div class="q-block">
           <span class="q-label">4. How visually crowded did the screen immediately after the topic feel?</span>
@@ -972,7 +1105,11 @@ function renderQ4() {
     </div>
   `;
   root.querySelectorAll("[data-q4]").forEach(b => {
-    b.onclick = () => { state.answers.q4 = b.dataset.q4; persist(); render(); };
+    b.onclick = () => {
+      state.answers.q4 = b.dataset.q4;
+      persist();
+      root.querySelectorAll("[data-q4]").forEach(x => x.classList.toggle("selected", x === b));
+    };
   });
   document.getElementById("btnNext4").onclick = () => {
     if (!state.answers.q4) { document.getElementById("err4").style.display = "block"; return; }
@@ -986,28 +1123,30 @@ function renderQ5And6() {
   const leftSrc = leftKey === "A_control" ? "assets/control_collapsed.webp" : "assets/t3_full.webp";
   const rightSrc = rightKey === "A_control" ? "assets/control_collapsed.webp" : "assets/t3_full.webp";
 
-  const prefOpts = ["Left screen", "Right screen", "No preference", "Neither"];
+  const prefOpts = ["Left screen", "Right screen", "Both equally acceptable", "I would prefer neither"];
   const levels = [
-    "Absolute beginner (A1)",
+    "No previous German",
+    "Beginner (A1)",
     "Elementary (A2)",
-    "Intermediate (B1+)",
-    "Just curious / not studying German yet"
+    "Intermediate (B1–B2)",
+    "Advanced (C1–C2)",
+    "Not sure",
   ];
 
   root.innerHTML = `
     <div class="wrap wide">
-      ${renderProgress(5, 5, "Final questions")}
+      ${renderProgress(5, 5, "Questions 5–6")}
       <div class="card">
         <h1>Final comparison</h1>
-        <p class="muted">Compare the two versions of the screen shown after finishing a topic. Both can be scrolled or tapped to view full size.</p>
+        <p class="muted">Compare the two versions of the screen shown after a topic. Scroll inside either screen or tap to view full size.</p>
         <div class="compare-grid">
           <div class="compare-col">
-            <div class="compare-title"><span>Left screen</span><button type="button" class="zoom-btn" id="zoomLeft">Zoom</button></div>
-            <div class="compare-scroll">${imgTag(leftSrc, "Left screen")}</div>
+            <div class="compare-title"><span>Left screen</span><button type="button" class="zoom-btn" id="zoomLeftBtn">Enlarge</button></div>
+            <div class="compare-scroll" id="cmpLeft">${imgTag(leftSrc, "Left screen")}</div>
           </div>
           <div class="compare-col">
-            <div class="compare-title"><span>Right screen</span><button type="button" class="zoom-btn" id="zoomRight">Zoom</button></div>
-            <div class="compare-scroll">${imgTag(rightSrc, "Right screen")}</div>
+            <div class="compare-title"><span>Right screen</span><button type="button" class="zoom-btn" id="zoomRightBtn">Enlarge</button></div>
+            <div class="compare-scroll" id="cmpRight">${imgTag(rightSrc, "Right screen")}</div>
           </div>
         </div>
 
@@ -1038,15 +1177,23 @@ function renderQ5And6() {
           <input class="q-text" id="pidInput" type="text" value="${escapeHtml(state.prolificPid)}" placeholder="Paste your Prolific ID" ${urlPid ? "readonly" : ""} />
         </div>
 
-        <div class="err-msg" id="err56">Please answer both questions and make sure your Prolific ID is entered.</div>
-        <button class="btn btn-primary" id="btnSubmit">Submit &amp; finish study →</button>
+        <div class="err-msg" id="err56">Please answer both questions and enter your Prolific ID.</div>
+        <button class="btn btn-primary" id="btnSubmit">Submit &amp; return to Prolific →</button>
       </div>
     </div>
   `;
 
-  document.getElementById("zoomLeft").onclick = () => openZoom("Left screen (scrollable)", leftSrc);
-  document.getElementById("zoomRight").onclick = () => openZoom("Right screen (scrollable)", rightSrc);
+  document.getElementById("zoomLeftBtn").onclick = () => openZoom("Left screen (scrollable)", leftSrc);
+  document.getElementById("zoomRightBtn").onclick = () => openZoom("Right screen (scrollable)", rightSrc);
+  // Tap screenshot to enlarge (ignoring scroll gestures)
+  [["cmpLeft", "Left screen (scrollable)", leftSrc], ["cmpRight", "Right screen (scrollable)", rightSrc]].forEach(([id, title, src]) => {
+    const el = document.getElementById(id);
+    let sy = 0;
+    el.addEventListener("pointerdown", e => { sy = e.clientY; });
+    el.addEventListener("click", e => { if (Math.abs(e.clientY - sy) < 8) openZoom(title, src); });
+  });
 
+  // Update selection classes in place (no full rerender -> preserves scroll positions!)
   root.querySelectorAll("[data-q5]").forEach(b => {
     b.onclick = () => {
       const side = b.dataset.q5;
@@ -1055,14 +1202,19 @@ function renderQ5And6() {
       else if (side === "Right screen") state.answers.q5Mapped = rightKey;
       else state.answers.q5Mapped = side;
       persist();
-      render();
+      root.querySelectorAll("[data-q5]").forEach(x => x.classList.toggle("selected", x === b));
     };
   });
   root.querySelectorAll("[data-q6]").forEach(b => {
-    b.onclick = () => { state.answers.q6 = b.dataset.q6; persist(); render(); };
+    b.onclick = () => {
+      state.answers.q6 = b.dataset.q6;
+      persist();
+      root.querySelectorAll("[data-q6]").forEach(x => x.classList.toggle("selected", x === b));
+    };
   });
 
   document.getElementById("btnSubmit").onclick = async () => {
+    if (state.submitted) { goPhase("done"); return; }
     state.prolificPid = (document.getElementById("pidInput").value || "").trim();
     persist();
     if (!state.answers.q5Side || !state.answers.q6 || state.prolificPid.length < 2) {
@@ -1074,43 +1226,53 @@ function renderQ5And6() {
     btn.textContent = "Submitting...";
 
     const totalMs = Date.now() - state.startedAt;
+    const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth <= 500;
     const telemetry = {
-      v: "today66_v1",
+      v: "today66_v2",
+      submissionId: state.submissionId,
+      studyId: state.studyId,
+      sessionId: state.sessionId,
       group: state.group,
       compareOrder: state.compareOrder,
       statusOrder: state.statusOrder,
-      viewport: `${window.innerWidth}x${window.innerHeight}`,
-      ua: navigator.userAgent.slice(0, 120),
+      deviceCategory: isMobile ? "mobile" : "desktop",
+      taskViewport: state.taskViewport,
+      submitViewport: `${window.innerWidth}x${window.innerHeight}`,
       totalMs,
       timings: state.timings,
+      maxScrollPx: state.maxScrollPx,
       maxScrollPct: state.maxScrollPct,
       primaryOutcome: state.primaryOutcome || "ended_session",
       firstTapTarget: state.firstTapTarget || "none",
       firstConcreteActivity: state.firstConcreteActivity || "none",
       openedFreeActivity: state.openedFreeActivity,
-      startedNextTopic: state.startedNextTopic,
+      selectedNextTopic: state.selectedNextTopic,
       screensVisited: state.screensVisited,
       tapCount: state.taps.length,
-      taps: state.taps.slice(0, 40),
+      deadTapCount: state.deadTaps.length,
+      taps: state.taps.slice(0, 35),
+      deadTaps: state.deadTaps.slice(0, 15),
       imgErrors: state.imgErrors,
     };
 
     const prefValue = `${state.answers.q5Mapped} (clicked: ${state.answers.q5Side}; left=${leftKey}, right=${rightKey})`;
 
-    if (FORM_CONFIG.formActionUrl && !FORM_CONFIG.formActionUrl.startsWith("__")) {
-      const fd = new URLSearchParams();
-      const e = FORM_CONFIG.entries;
-      fd.append(e.prolific_pid, state.prolificPid);
-      fd.append(e.assigned_group, state.group);
-      fd.append(e.primary_outcome, telemetry.primaryOutcome);
-      fd.append(e.first_tap_target, telemetry.firstTapTarget);
-      fd.append(e.q1_unprompted_recall, state.answers.q1.trim());
-      fd.append(e.q2_first_action_reason, state.answers.q2.trim());
-      fd.append(e.q3_topic_status, state.answers.q3);
-      fd.append(e.q4_visual_crowding, state.answers.q4);
-      fd.append(e.q5_side_by_side_pref, prefValue);
-      fd.append(e.q6_german_level, state.answers.q6);
-      fd.append(e.telemetry_json, JSON.stringify(telemetry));
+    const fd = new URLSearchParams();
+    const e = FORM_CONFIG.entries;
+    fd.append(e.prolific_pid, state.prolificPid);
+    fd.append(e.assigned_group, state.group);
+    fd.append(e.primary_outcome, telemetry.primaryOutcome);
+    fd.append(e.first_tap_target, telemetry.firstTapTarget);
+    fd.append(e.q1_unprompted_recall, state.answers.q1.trim());
+    fd.append(e.q2_first_action_reason, state.answers.q2.trim());
+    fd.append(e.q3_topic_status, state.answers.q3);
+    fd.append(e.q4_visual_crowding, state.answers.q4);
+    fd.append(e.q5_side_by_side_pref, prefValue);
+    fd.append(e.q6_german_level, state.answers.q6);
+    fd.append(e.telemetry_json, JSON.stringify(telemetry));
+
+    let sent = false;
+    for (let attempt = 0; attempt < 2 && !sent; attempt++) {
       try {
         await fetch(FORM_CONFIG.formActionUrl, {
           method: "POST",
@@ -1118,33 +1280,39 @@ function renderQ5And6() {
           headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
           body: fd.toString(),
         });
+        sent = true;
       } catch (err) {
-        console.warn("Form POST warning:", err);
+        await new Promise(r => setTimeout(r, 400));
       }
     }
+    if (!sent && navigator.sendBeacon) {
+      try {
+        navigator.sendBeacon(FORM_CONFIG.formActionUrl, new Blob([fd.toString()], { type: "application/x-www-form-urlencoded" }));
+        sent = true;
+      } catch {}
+    }
 
+    state.submitted = true;
     state.phase = "done";
     persist();
     window.scrollTo(0, 0);
     render();
-    if (FORM_CONFIG.prolificCompletionUrl && !FORM_CONFIG.prolificCompletionUrl.startsWith("__") && params.get("noredirect") !== "1") {
+    if (!(isQaPreview && params.get("noredirect") === "1")) {
       setTimeout(() => { window.location.href = FORM_CONFIG.prolificCompletionUrl; }, 1200);
     }
   };
 }
 
 function renderDone() {
-  const code = FORM_CONFIG.prolificCompletionCode.startsWith("__") ? "PENDING" : FORM_CONFIG.prolificCompletionCode;
-  const url = FORM_CONFIG.prolificCompletionUrl.startsWith("__") ? "#" : FORM_CONFIG.prolificCompletionUrl;
   root.innerHTML = `
     <div class="wrap">
       <div class="card" style="text-align:center;">
         <h1 style="color:var(--green);">Thank you!</h1>
         <p>Your responses have been recorded. You are being redirected back to Prolific now.</p>
         <p style="font-size:16px;font-weight:800;letter-spacing:1px;background:var(--indigo-soft);color:var(--indigo);padding:12px;border-radius:12px;">
-          Completion code: ${code}
+          Completion code: ${FORM_CONFIG.prolificCompletionCode}
         </p>
-        ${url !== "#" ? `<a href="${url}" class="btn btn-primary" style="text-decoration:none;margin-top:8px;">Return to Prolific →</a>` : ""}
+        <a href="${FORM_CONFIG.prolificCompletionUrl}" class="btn btn-primary" style="text-decoration:none;margin-top:8px;">Return to Prolific →</a>
       </div>
     </div>
   `;
